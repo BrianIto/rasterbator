@@ -1,0 +1,34 @@
+# Dependencies and frontend output
+node_modules/
+dist/
+coverage/
+
+# Rust and Tauri output
+src-tauri/target/
+target/
+
+# Generated app output
+*.pdf
+*.tmp
+*.log
+benchmarks/results/
+
+# Local source images (approved fixtures are explicitly allowed)
+*.png
+*.jpg
+*.jpeg
+*.webp
+!src-tauri/icons/*.png
+!tests/fixtures/**/*.png
+!tests/fixtures/**/*.jpg
+!tests/fixtures/**/*.jpeg
+!tests/fixtures/**/*.webp
+
+# Environment and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+*.swp

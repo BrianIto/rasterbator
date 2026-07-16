@@ -1,0 +1,47 @@
+[package]
+name = "rasterbator"
+version = "0.1.0"
+description = "Private, offline A4 mosaic PDF creator for macOS"
+authors = ["Brian Ito"]
+edition = "2024"
+rust-version = "1.85"
+default-run = "rasterbator"
+
+[lib]
+name = "rasterbator_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "rasterbator"
+path = "src/main.rs"
+
+[[bin]]
+name = "pdf-spike"
+path = "src/bin/pdf_spike.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+kamadak-exif = "0.6"
+miniz_oxide = "0.9"
+pdf-writer = "0.12"
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tempfile = "3"
+
+[dev-dependencies]
+lopdf = "0.36"
+proptest = "1"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
