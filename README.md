@@ -65,10 +65,24 @@ npm run tauri build
 Useful commands:
 
 ```sh
+npm run check:fast    # frontend and Rust gates in parallel
+npm run check:full    # fast gates plus production frontend build
 npm run test          # frontend tests
 npm run rust:test     # Rust tests
 npm run build         # production frontend
 npm run spike:pdf -- --output-dir benchmarks/results
+```
+
+Create a verified macOS release build from a clean tree whose package, Cargo, and Tauri versions already match:
+
+```sh
+npm run release:mac -- 0.1.1
+```
+
+After reviewing the generated DMG and checksum, publish the tag and GitHub release with:
+
+```sh
+npm run release:mac -- 0.1.1 --publish
 ```
 
 Generated PDFs, build output, benchmark results, logs, and local source images are intentionally ignored by Git.
