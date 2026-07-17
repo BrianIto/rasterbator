@@ -12,7 +12,16 @@ The planned stack is Tauri 2, Rust, React, TypeScript, Vite, and Tailwind CSS. T
 
 ### Project specifications
 
-Read these before changing scope or implementing features:
+Load only the context required for the current task. Search for the relevant section before reading a whole supporting document, and do not reread an unchanged document in the same session.
+
+- **Scope or architecture changes:** read [PLAN.md](./PLAN.md), then every supporting document affected by the decision.
+- **Rust geometry, validation, or page mapping:** read the relevant geometry and command sections in [PLAN.md](./PLAN.md) plus the Rust test layers in [TESTS.md](./TESTS.md).
+- **Image decoding, rendering, or PDF export:** read the relevant processing/PDF sections in [PLAN.md](./PLAN.md), the export sequence in [USER_FLOW.md](./USER_FLOW.md), and the applicable integration-test sections in [TESTS.md](./TESTS.md).
+- **React UI, styling, accessibility, or interaction:** read the relevant sections in [DESIGN.md](./DESIGN.md) and [USER_FLOW.md](./USER_FLOW.md), plus applicable frontend test sections in [TESTS.md](./TESTS.md).
+- **Packaging, repository, documentation, or release mechanics:** read the files being changed and the release/manual-gate sections in [TESTS.md](./TESTS.md). Read product documents only when release scope or claims change.
+- **Small isolated fixes:** inspect the affected code, its nearest tests, and only the specification section governing that behavior.
+
+Reference documents:
 
 - [Implementation plan](./PLAN.md) — product scope, architecture, geometry, milestones, and definition of done.
 - [UI design plan](./DESIGN.md) — layout, components, styling, accessibility, motion, and design acceptance criteria.
